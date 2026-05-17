@@ -1,4 +1,4 @@
-export type AppRole = "admin" | "merchant" | "support";
+export type AppRole = "admin" | "manager" | "merchant";
 
 export type SessionProfile = {
   id: string;
@@ -7,7 +7,7 @@ export type SessionProfile = {
 };
 
 export function canAccessAdmin(profile: SessionProfile | null | undefined) {
-  return profile?.role === "admin";
+  return profile?.role === "admin" || profile?.role === "manager";
 }
 
 export function canAccessMerchant(
@@ -18,7 +18,7 @@ export function canAccessMerchant(
     return false;
   }
 
-  if (profile.role === "admin") {
+  if (profile.role === "admin" || profile.role === "manager") {
     return true;
   }
 

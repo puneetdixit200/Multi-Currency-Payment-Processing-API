@@ -19,24 +19,24 @@ describe("authorization helpers", () => {
     merchant_id: "merchant-1",
   } satisfies SessionProfile;
 
-  const supportProfile = {
-    id: "user-support",
-    role: "support",
+  const managerProfile = {
+    id: "user-manager",
+    role: "manager",
     merchant_id: null,
   } satisfies SessionProfile;
 
-  it("allows only admin profiles to access admin routes", () => {
+  it("allows admins and managers to access admin routes", () => {
     expect(canAccessAdmin(adminProfile)).toBe(true);
+    expect(canAccessAdmin(managerProfile)).toBe(true);
     expect(canAccessAdmin(merchantProfile)).toBe(false);
-    expect(canAccessAdmin(supportProfile)).toBe(false);
     expect(canAccessAdmin(null)).toBe(false);
   });
 
-  it("allows admins and matching merchants to access merchant resources", () => {
+  it("allows admins, managers, and matching merchants to access merchant resources", () => {
     expect(canAccessMerchant(adminProfile, "merchant-1")).toBe(true);
+    expect(canAccessMerchant(managerProfile, "merchant-1")).toBe(true);
     expect(canAccessMerchant(merchantProfile, "merchant-1")).toBe(true);
     expect(canAccessMerchant(merchantProfile, "merchant-2")).toBe(false);
-    expect(canAccessMerchant(supportProfile, "merchant-1")).toBe(false);
     expect(canAccessMerchant(null, "merchant-1")).toBe(false);
   });
 });

@@ -1,3 +1,5 @@
+import "server-only";
+
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 
 let adminClient: ReturnType<typeof createSupabaseClient> | undefined;
