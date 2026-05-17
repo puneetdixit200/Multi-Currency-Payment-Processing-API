@@ -1,8 +1,8 @@
-# Multi-Currency Payment Processing
+# PayFlow
 
-This repository is being migrated to a single root Next.js application backed by Supabase and intended for Vercel deployment.
+PayFlow is a Next.js and Supabase payment workflow sandbox for Vercel. It models multi-currency payment flows, scheduled FX refreshes, settlement automation, and provider integration points without requiring a live payment processor during local development.
 
-The previous multi-app structure has been removed from the active app shape. Current development should happen from the repository root.
+The previous multi-app structure has been removed from the active app shape. Current development happens from the repository root.
 
 ## Runtime
 
@@ -13,11 +13,11 @@ The Node requirement matches the Next.js 16 baseline used by this project.
 
 ## Stack
 
-- Next.js App Router
-- React
-- TypeScript
-- Tailwind CSS
-- Supabase client packages
+- Next.js App Router with TypeScript
+- Supabase Auth, Postgres, and RLS
+- Vercel hosting and cron jobs
+- Mock provider adapter for local payment workflow development
+- React and Tailwind CSS
 - Vitest for unit tests
 - Playwright for e2e smoke tests
 
@@ -28,6 +28,14 @@ Install dependencies:
 ```bash
 npm install
 ```
+
+Create local environment variables:
+
+```bash
+cp .env.example .env.local
+```
+
+For local Supabase development, start Supabase with the configuration in `supabase/config.toml`, then replace the publishable and secret key placeholders in `.env.local` with values from your local Supabase project.
 
 Start the development server:
 
