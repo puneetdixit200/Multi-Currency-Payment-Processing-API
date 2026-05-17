@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/fx-refresh",
+      "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/cron/settlements",
+      "schedule": "0 2 * * *"
+    }
+  ]
+}

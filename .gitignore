@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+test-results/
+playwright-report/
+.env
+.env*.local
+.vercel/
+.supabase/
+.superpowers/
+*.log
+*.tsbuildinfo
