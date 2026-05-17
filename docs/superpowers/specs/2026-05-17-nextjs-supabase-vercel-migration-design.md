@@ -89,6 +89,8 @@ RLS policies enforce ownership and role access:
 Security rules:
 
 - Never expose the Supabase service role key to client code.
+- Prefer Supabase publishable and secret keys for new projects; legacy anon/service-role keys may be documented only as compatibility notes.
+- Migrations must explicitly grant only the intended Data API access alongside RLS policies, because new Supabase projects no longer guarantee automatic table exposure.
 - Do not authorize from user-editable metadata.
 - Keep privileged SQL functions outside exposed schemas where possible.
 - Audit log records are append-only; no update/delete API is provided.
@@ -200,8 +202,8 @@ Both cron endpoints require a shared `CRON_SECRET` header or equivalent Vercel p
 Required environment variables:
 
 - `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SECRET_KEY`
 - `SUPABASE_JWT_SECRET` if needed by server verification utilities
 - `CRON_SECRET`
 - `APP_URL`
