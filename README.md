@@ -45,6 +45,10 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Deployment Notes
+
+The required Vercel cron contract keeps `/api/cron/fx-refresh` on the hourly schedule `0 * * * *`. Hourly cron requires Vercel Pro or Enterprise; Hobby users must change that schedule to daily or disable hourly FX refresh before deploying. Vercel Cron invokes route handlers with HTTP `GET`, so future cron routes should implement `GET` handlers and validate `CRON_SECRET` before running scheduled work.
+
 ## Scripts
 
 ```bash
