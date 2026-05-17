@@ -1,6 +1,6 @@
 # PayFlow
 
-PayFlow is a Next.js and Supabase payment workflow sandbox for Vercel. It models multi-currency payment flows, scheduled FX refreshes, settlement automation, and provider integration points without requiring a live payment processor during local development.
+PayFlow is a Next.js and Supabase payment workflow sandbox for merchant transfers, payment requests, approvals, FX conversion, settlements, and compliance-grade audit trails, designed for Vercel deployment with Supabase Auth, Postgres, RLS, and a mock provider adapter.
 
 The previous multi-app structure has been removed from the active app shape. Current development happens from the repository root.
 
