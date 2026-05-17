@@ -6,7 +6,7 @@ The previous multi-app structure has been removed from the active app shape. Cur
 
 ## Runtime
 
-- Node.js `>=20.9.0`
+- Node.js `>=20.19.0`
 - npm
 
 The Node requirement matches the Next.js 16 baseline used by this project.
