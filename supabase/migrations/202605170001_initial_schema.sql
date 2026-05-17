@@ -237,7 +237,7 @@ revoke all on all routines in schema public from anon, authenticated;
 
 grant usage on schema public to anon, authenticated, service_role;
 grant select on public.exchange_rates to anon, authenticated;
-grant select on public.profiles, public.merchants, public.merchant_balances, public.fee_rules, public.transfers, public.transfer_events, public.settlement_batches, public.settlement_items, public.audit_logs, public.alerts to authenticated;
-grant update (first_name, last_name, updated_at) on public.profiles to authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select on public.merchants, public.merchant_balances, public.fee_rules, public.transfers, public.transfer_events, public.settlement_batches, public.settlement_items, public.audit_logs, public.alerts to authenticated;
 grant insert on public.idempotency_keys, public.rate_limit_events to authenticated;
 grant select, insert, update, delete on all tables in schema public to service_role;
