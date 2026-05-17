@@ -2,7 +2,7 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 
 let adminClient: ReturnType<typeof createSupabaseClient> | undefined;
 
-export function createAdminClient() {
+export function getSupabaseAdminClient() {
   if (adminClient) {
     return adminClient;
   }
