@@ -102,7 +102,14 @@ create table public.transfers (
   completed_at timestamptz,
   settled_at timestamptz,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  constraint transfers_amount_fee_net_check check (
+    fee_minor >= 0
+    and fee_bps >= 0
+    and net_amount_minor >= 0
+    and fee_minor <= amount_minor
+    and net_amount_minor = amount_minor - fee_minor
+  )
 );
 
 create unique index transfers_idempotency_key_unique

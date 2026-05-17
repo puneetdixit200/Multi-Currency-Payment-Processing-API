@@ -54,13 +54,41 @@ as $$
   select coalesce(app_private.current_app_role() in ('admin', 'manager'), false)
 $$;
 
+create or replace function app_private.profile_self_update_is_safe(
+  p_id uuid,
+  p_email text,
+  p_role public.app_role,
+  p_status public.account_status,
+  p_merchant_id uuid,
+  p_created_at timestamptz
+) returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.profiles p
+    where p.id = (select auth.uid())
+      and p.id = p_id
+      and p.email = p_email
+      and p.role = p_role
+      and p.status = p_status
+      and p.merchant_id is not distinct from p_merchant_id
+      and p.created_at = p_created_at
+  )
+$$;
+
 revoke all on function app_private.current_app_role() from public, anon, authenticated;
 revoke all on function app_private.current_merchant_id() from public, anon, authenticated;
 revoke all on function app_private.is_admin_or_manager() from public, anon, authenticated;
+revoke all on function app_private.profile_self_update_is_safe(uuid, text, public.app_role, public.account_status, uuid, timestamptz) from public, anon, authenticated;
 grant usage on schema app_private to authenticated;
 grant execute on function app_private.current_app_role() to authenticated;
 grant execute on function app_private.current_merchant_id() to authenticated;
 grant execute on function app_private.is_admin_or_manager() to authenticated;
+grant execute on function app_private.profile_self_update_is_safe(uuid, text, public.app_role, public.account_status, uuid, timestamptz) to authenticated;
 
 drop policy if exists "profiles_select_self_or_ops" on public.profiles;
 create policy "profiles_select_self_or_ops"
@@ -73,7 +101,22 @@ create policy "profiles_update_self_names"
 on public.profiles for update
 to authenticated
 using (id = (select auth.uid()))
-with check (id = (select auth.uid()));
+with check (
+  id = (select auth.uid())
+  and app_private.profile_self_update_is_safe(id, email, role, status, merchant_id, created_at)
+);
+
+drop policy if exists "profiles_insert_self_merchant" on public.profiles;
+create policy "profiles_insert_self_merchant"
+on public.profiles for insert
+to authenticated
+with check (
+  id = (select auth.uid())
+  and email = (select auth.jwt() ->> 'email')
+  and role = 'merchant'
+  and status = 'active'
+  and merchant_id is null
+);
 
 drop policy if exists "merchants_select_own_or_ops" on public.merchants;
 create policy "merchants_select_own_or_ops"

@@ -76,6 +76,14 @@ begin
     raise exception 'INVALID_TRANSFER_STATUS';
   end if;
 
+  if v_transfer.fee_minor < 0
+    or v_transfer.fee_bps < 0
+    or v_transfer.net_amount_minor < 0
+    or v_transfer.fee_minor > v_transfer.amount_minor
+    or v_transfer.net_amount_minor <> v_transfer.amount_minor - v_transfer.fee_minor then
+    raise exception 'INVALID_TRANSFER_AMOUNTS';
+  end if;
+
   update public.merchant_balances
   set available_minor = available_minor - v_transfer.amount_minor,
       updated_at = now()
